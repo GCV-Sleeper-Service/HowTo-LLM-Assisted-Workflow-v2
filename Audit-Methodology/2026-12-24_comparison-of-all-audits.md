@@ -20,7 +20,7 @@ Date: 2026-12-24. Guide: `main` at `450c446` (v2.3.1), unchanged. Source project
 The reconciliation already compared the first four audits, so it is the baseline. This round:
 
 1. Two agents split Carbon and Claude-2 into atomic claims (133 and 92) and mapped each onto the K clusters and the 17 changes.
-2. Every claim that was not the same as a reconciled one (79 and 68) went to two independent verifiers: one re-read the guide text in context, one reproduced commands and measurements. A third agent decided where the two disagreed (4 claims).
+2. Every finding, number and recommendation that was not the same as a reconciled one (79 and 68) went to two independent verifiers: one re-read the guide text in context, one reproduced commands and measurements. A third agent decided where the two disagreed (4 claims).
 3. Four agents inventoried the guide itself: serial dependencies, per-step paperwork, constraints on the coding agent, obstacles to use outside the source project.
 4. One agent measured the source project before and after it adopted the guide (2026-11-14, commit `8062726`).
 5. Two agents assessed the playbook independently, one for fit, one as a skeptic.
@@ -30,7 +30,7 @@ Basis labels: **[W]** found by the workflow's agents, with the report file under
 ## 1. Short answer
 
 1. The six audits agree on the defects. They differ on severity and on how far the guide should change.
-2. Every audit raises the fixed reviewer count (K14). Five of six raise six more clusters; four of six raise nine more (section 2).
+2. Every audit raises the fixed reviewer count (K14). Five of six raise six more clusters; four of six raise ten more, one of which (K20) is refuted (section 2).
 3. Carbon holds up: of its 79 checked claims, 76 stand, 22 as written and 54 in a narrower form. Three are refuted (section 3). Its new points are few and mostly small; its weight is in the structural reading and in the measurements over time (section 5).
 4. My own audit: of 68 checked claims, 67 stand, 20 as written. One is refuted, and several were narrowed. Section 4 lists where I was wrong and what I missed.
 5. Later audits (Neon, PDF, Carbon, Claude-2) converge on five structural points that the reconciliation's 17 text edits leave in place by design: steps are serial by construction; most per-step paperwork is read by no check; the coding agent is described two ways; some checks read input the agent writes; project-specific text sits in the templates adopters copy.
@@ -60,7 +60,7 @@ Number of audits (of six) that raise each cluster. The verdict is the reconcilia
 | 4 | K56 KPI definitions | confirmed |
 | 4 | K59 the guide's own releases failed gates | confirmed, already fixed, not material |
 
-Sixteen more clusters are raised by three audits, among them K34 (one state file for a small team: Neon, PDF, Carbon), K52 and K53 (size budgets unchecked; the state file as a ledger), K32 (a pre-merge PR asked for the post-merge SHA), K35 (no resume path after a stop) and K23 (producer contract required, not supplied). Thirteen are raised by two, fourteen by one.
+The remaining 43 clusters are raised by three audits or fewer. Among those raised by three are K34 (one state file for a small team: Neon, PDF, Carbon), K52 and K53 (size budgets unchecked; the state file as a ledger), K32 (a pre-merge PR asked for the post-merge SHA), K35 (no resume path after a stop) and K23 (producer contract required, not supplied).
 
 ## 3. Where they disagree, and what the checks say
 
@@ -114,8 +114,8 @@ Before: 2026-04-13 to 05-08, the stretch the guide cites. After: 2026-11-14 to 1
 | Days per code step | 1.4 | 4.1 (3.0 counted from the first step's merge) |
 | Code lines added and deleted per step | 161 | 965 |
 | Code lines added and deleted per calendar day | 116 | 252 |
-| Agent prompt size | 24 to 33 KB | 46 to 307 KB |
-| Per-step check script | none | 48 to 271 KB, larger in eight of nine steps |
+| Agent prompt size | 24 and 33 KB (the last two steps of the stretch) | 46 to 307 KB |
+| Per-step check script | none | 48 to 271 KB, growing from step to step with one exception |
 | `prompts/` and `Docs/` bytes added per step | 81 KB | 1,007 KB |
 | `prompts/` and `Docs/` bytes per byte of code | 28.5 | 32.6 |
 | Merged PRs that are not code steps, per code step | 0.17 by PRs (documents were pushed directly then) | 1.9 |
@@ -133,7 +133,7 @@ What this shows and does not show:
 
 One agent each; every item carries a file and line that a script checked; the classifications are that agent's judgment [W].
 
-- **Serial dependencies:** 47 places. 25 are a choice of the source project, 14 are an essential rule in an incidental form, 7 are essential. The reproduction is in section 5 (PF-2).
+- **Serial dependencies:** 47 places. 25 are a choice of the source project, 14 are an essential rule in an incidental form, 7 are essential, and 1 is a stated premise of the guide (the human merge). The reproduction is in section 5 (PF-2).
 - **Per-step paperwork:** 11 to 12 written documents and about 52 named blocks per code step at every tier, plus 5 reviews. The tier changes only the number of producer auditors. Of 68 per-step items, 6 are read by a script and none of the scripts checks a deliverable. Review findings are recorded three times, the version on `main` five times.
 - **Constraints on the coding agent:** 33. Eight protect merge, deploy, credentials or data. Eleven answer a named observed failure. Fourteen have no incident or evidence in the guide, among them the exact file list and the never-fix checkpoint. Three protective rules (04:115 to 04:117) have no template that carries them.
 - **Obstacles to broad use:** 122 cited lines, 36 of them in templates. Several template lines are fixed text, not placeholders (`cat VERSION`, `Fixes #N`, draft PR, device-evidence checks). Incident narrative is between 4.5 % and 22 % of the chapter words, depending on how widely it is counted.
